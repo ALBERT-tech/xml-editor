@@ -1,0 +1,8 @@
+# Local documents and credentials are never part of the website
+*.xlsx
+*.xls
+*.xml
+~$*
+.env*
+__pycache__/
+.venv/
