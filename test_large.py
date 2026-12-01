@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     p.locator('#file').set_input_files(dict(name='large.xlsx', mimeType='application/octet-stream', buffer=b64decode(data)));p.locator('#bookOk').click()
     assert p.locator('#bigView').is_visible() and p.locator('#bigRows tr').count()==120
     p.locator('#forwardPage').click();p.locator('#bigRows button').first.click();p.locator('#value').fill('61 < &');p.locator('#apply').click()
-    p.locator('#bigSheet').select_option('1');p.locator('#bigRows button').click();p.locator('#value').fill('исправлено');p.locator('#apply').click()
+    p.locator('#bigGridToggle').click();assert p.locator('#sheetRows tr').count()==50;p.locator('#bigSheet').select_option('1');assert p.locator('#sheetRows td').all_text_contents()==['3','','конец'];p.locator('#sheetRows button').click();p.locator('#value').fill('исправлено');p.locator('#apply').click()
     with p.expect_download() as event: p.locator('#save').click()
     f=event.value.path();size=f.stat().st_size;assert size>4*1024**2
     a,b=ET.parse(f).getroot().findall('лист');assert len(a.findall('строка'))==12000 and len(list(a.iter('ячейка')))==24000
